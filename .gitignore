@@ -18,8 +18,18 @@ __pycache__/
 
 # Datos crudos (se descargan con script, no se suben)
 /data
-# Salidas de entrenamiento (checkpoints, métricas, caché de embeddings) y logs de TensorBoard
-/outputs
+# 1. Ignora todo dentro de outputs
+outputs/*
+
+# 2. Permite entrar a la carpeta intermedia 'generation'
+!outputs/generation/
+
+# 3. Ignora todo lo que hay dentro de 'generation'
+outputs/generation/*
+
+# 4. Finalmente, vuelve a incluir la carpeta 'generations' y su contenido
+!outputs/generation/generations/
+
 /runs
 
 /docs
